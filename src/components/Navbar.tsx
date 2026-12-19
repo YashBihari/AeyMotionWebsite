@@ -90,10 +90,11 @@ export default function Navbar({ onBookCall }: NavbarProps) {
         {/* Right CTA Button */}
         <div className="hidden md:flex items-center gap-4">
           <a
-            href="/book-a-call"
+            href="/#booking"
+            onClick={(e) => handleNavClick(e, '/#booking')}
             className="group/roll inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#27232D] bg-[#17151B] px-5 py-2.5 text-sm font-semibold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C4BFF]"
           >
-            <RollingLabel text="Book a call" />
+            <RollingLabel text="Let's talk" />
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -101,10 +102,11 @@ export default function Navbar({ onBookCall }: NavbarProps) {
         {/* Mobile Hamburger Toggle */}
         <div className="md:hidden flex items-center gap-3">
           <a
-            href="/book-a-call"
+            href="/#booking"
+            onClick={(e) => handleNavClick(e, '/#booking')}
             className="group/roll inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#27232D] bg-[#17151B] px-3 py-2 text-xs font-semibold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C4BFF]"
           >
-            <RollingLabel text="Book a call" />
+            <RollingLabel text="Let's talk" />
           </a>
 
           <button 
@@ -140,11 +142,11 @@ export default function Navbar({ onBookCall }: NavbarProps) {
               ))}
               <div className="pt-2 border-t border-neutral-200">
                 <a
-                  href="/book-a-call"
-                  onClick={() => setMobileMenuOpen(false)}
+                  href="/#booking"
+                  onClick={(e) => handleNavClick(e, '/#booking')}
                   className="group/roll w-full inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#27232D] bg-[#17151B] px-5 py-2.5 text-sm font-semibold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C4BFF]"
                 >
-                  <RollingLabel text="Book a call" />
+                  <RollingLabel text="Let's talk" />
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>

@@ -34,7 +34,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-neutral-400">
               <li>Feature spotlight</li>
               <li>Product launch</li>
-              <li>Product explainer</li>
+              <li>Product demo / explainer</li>
             </ul>
           </div>
           <div>

@@ -1,142 +1,62 @@
-import RollingLabel from './RollingLabel';
-import { motion, useMotionValue, useSpring } from 'motion/react';
-import React from 'react';
-import { Users, ArrowUpRight } from 'lucide-react';
 import AeymotionBackground from './AeymotionBackground';
-import { ABOUT_SECTION } from '../data/content';
 
-interface AboutSectionProps {
-  onBookCall: () => void;
-}
-
-export default function AboutSection({ onBookCall }: AboutSectionProps) {
-  const rawRotateX = useMotionValue(0);
-  const rawRotateY = useMotionValue(0);
-
-  // Smooth, physical spring interpolation for restrained ±8° gravity tilt
-  const rotateX = useSpring(rawRotateX, { damping: 20, stiffness: 130, mass: 0.6 });
-  const rotateY = useSpring(rawRotateY, { damping: 20, stiffness: 130, mass: 0.6 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Disable on touch devices and respect prefers-reduced-motion
-    if (typeof window !== 'undefined') {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    }
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect || rect.width === 0 || rect.height === 0) return;
-
-    // Normalized offset [-1, 1] relative to the fixed center pivot
-    const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-
-    const maxTilt = 8; // ±8° maximum rotation
-
-    // Physical gravity direction:
-    // Cursor upper-left (normX < 0, normY < 0) -> upper-left dips down (rotateX > 0, rotateY < 0)
-    // Cursor lower-right (normX > 0, normY > 0) -> lower-right dips down (rotateX < 0, rotateY > 0)
-    const targetX = Math.max(-maxTilt, Math.min(maxTilt, -normY * maxTilt));
-    const targetY = Math.max(-maxTilt, Math.min(maxTilt, normX * maxTilt));
-
-    rawRotateX.set(targetX);
-    rawRotateY.set(targetY);
-  };
-
-  const handleMouseLeave = () => {
-    rawRotateX.set(0);
-    rawRotateY.set(0);
-  };
-
+export default function AboutSection() {
   return (
-    <section id="about" className="pt-4 lg:pt-6 pb-10 md:pb-14 bg-transparent font-sans relative">
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="relative scroll-mt-24 pt-[88px] md:pt-[120px] pb-12 md:pb-16 font-sans"
+    >
       <AeymotionBackground variant="about" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10" style={{ perspective: '1000px' }}>
-        
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          style={{
-            rotateX,
-            rotateY,
-            transformOrigin: 'center center',
-            transformStyle: 'preserve-3d',
-            willChange: 'transform',
-          }}
-          className="w-full md:max-w-[75%] mx-auto p-5 sm:p-7 md:p-8 lg:p-9 bg-gradient-to-br from-[#8C4BFF] via-[#6F2BFF] to-[#5116D9] rounded-2xl sm:rounded-3xl text-white shadow-xl relative overflow-hidden"
-        >
-          {/* Glowing Ambient Background Circles */}
-          <div className="absolute top-0 right-0 w-72 h-72 bg-[#B98FD4]/30 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#F2A979]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-12">
+        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
+          {/* Circular Founder Portrait */}
+          <div className="flex justify-center md:col-span-5">
+            <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-full border border-neutral-200/80 bg-[#D1D2E7] shadow-sm sm:max-w-[340px] md:max-w-[360px]">
+              <img
+                src="/assets/aistudio/yash-portrait.png"
+                alt="Yash, Founder and Creative Director at AeyMotion"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </div>
 
-          <div className="space-y-4 md:space-y-5 relative z-10">
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-3.5xl aey-heading text-white">
-              {ABOUT_SECTION.title}
-            </h2>
-
-            <p className="text-xs sm:text-sm md:text-base text-white/90 font-normal leading-relaxed max-w-3xl">
-              {ABOUT_SECTION.copy}
-            </p>
-
-            {/* Founder Context & Collaborate Adjacent Row */}
-            <div className="pt-4 border-t border-white/20 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-stretch">
-              {/* Founder Context & CTA */}
-              <div className="flex flex-col justify-between space-y-4">
-                <div className="space-y-1">
-                  <span className="font-mono text-[9px] sm:text-[10px] text-white/70 font-bold uppercase tracking-widest block">
-                    FOUNDER-LED STRATEGY & CREATIVE DIRECTION
-                  </span>
-                  <span className="text-base sm:text-lg aey-heading text-white block">
-                    {ABOUT_SECTION.founder.name}
-                  </span>
-                  <span className="text-xs text-white/80 font-mono block">
-                    {ABOUT_SECTION.founder.role}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  <button
-                    onClick={onBookCall}
-                    className="group/roll px-5 py-2.5 bg-white text-neutral-900 text-xs font-mono font-bold uppercase tracking-widest rounded-xl transition-all duration-300 shadow-md inline-flex items-center gap-2 cursor-pointer hover:scale-105"
-                  >
-                    <RollingLabel text="Plan your launch" />
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                  <p className="font-mono text-[11px] text-white/80 tracking-tight block">
-                    20-minute intro call · No commitment
-                  </p>
-                </div>
-              </div>
-
-              {/* Vertical Collaborate With List */}
-              <div className="md:border-l md:border-white/20 md:pl-6 space-y-2.5">
-                <span className="font-mono text-[9px] sm:text-[10px] text-white/70 font-bold uppercase tracking-widest block">
-                  WE COLLABORATE DIRECTLY WITH:
-                </span>
-                <div className="flex flex-col gap-1.5">
-                  {ABOUT_SECTION.audiences.map((aud, i) => (
-                    <div 
-                      key={i}
-                      className="px-3 py-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-xs font-bold uppercase text-white flex items-center gap-2 w-fit"
-                    >
-                      <Users className="w-3.5 h-3.5 text-[#F2A979] shrink-0" />
-                      <span>{aud}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          {/* Editorial Bio Copy */}
+          <div className="md:col-span-7">
+            <div className="mb-4 flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
+              About
             </div>
 
-          </div>
-        </motion.div>
+            <h2
+              id="about-title"
+              className="aey-heading text-[1.85rem] leading-[1.12] tracking-[-0.03em] sm:text-[2.25rem] md:text-[2.5rem] lg:text-[2.85rem]"
+            >
+              <span className="text-neutral-950">I’m Yash.</span>{' '}
+              <span className="text-neutral-400">
+                I make sure great products don’t get ignored.
+              </span>
+            </h2>
 
+            <div className="mt-6 max-w-xl space-y-4 text-sm leading-relaxed text-neutral-600 sm:text-[15px] md:text-base">
+              <p>
+                I’m a self-taught motion and graphic designer with two years of experience turning complex ideas into clear visuals. Too many sharp products launch and disappear simply because nobody understood them in the first few seconds.
+              </p>
+              <p>
+                That’s why I started AeyMotion. You spent months building something real, every frame we craft makes sure people get it immediately.
+              </p>
+            </div>
+
+            <div className="mt-7">
+              <p className="text-sm font-semibold text-neutral-950 sm:text-[15px]">Yash</p>
+              <p className="mt-0.5 text-sm text-neutral-500">
+                Founder &amp; Creative Director, AeyMotion
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-

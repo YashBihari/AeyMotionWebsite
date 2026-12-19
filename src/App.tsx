@@ -6,18 +6,24 @@ import ServicesSection from './components/ServicesSection';
 import ProcessSection from './components/ProcessSection';
 import FAQSection from './components/FAQSection';
 import PortfolioBooking from './components/PortfolioBooking';
-import BookingPage from './components/BookingPage';
+import BookingSection from './components/BookingSection';
+import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 
 export default function App() {
-  const isPortfolioPage = window.location.pathname.replace(/\/$/, '') === '/portfolio';
-
-  const isBookingPage = window.location.pathname.replace(/\/$/, '') === '/book-a-call';
+  const normalizedPath = window.location.pathname.replace(/\/$/, '');
+  const isPortfolioPage = normalizedPath === '/portfolio';
+  const wasBookingPath = normalizedPath === '/book-a-call';
 
   useEffect(() => {
     if (isPortfolioPage) document.title = 'Portfolio | Aeymotion';
-    if (isBookingPage) document.title = 'Book a call | Aeymotion';
-  }, [isPortfolioPage, isBookingPage]);
+    if (wasBookingPath) {
+      window.history.replaceState(null, '', '/#booking');
+      requestAnimationFrame(() => {
+        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }, [isPortfolioPage, wasBookingPath]);
 
   useEffect(() => {
     let active = true;
@@ -63,20 +69,18 @@ export default function App() {
 
       {/* Main Single Page Sections */}
       <main className="w-full flex-grow">
-        {isBookingPage ? (
-          <BookingPage />
-        ) : isPortfolioPage ? (
+        {isPortfolioPage ? (
           <PortfolioGrid fullPage />
         ) : (
           <>
             <Hero onBookCall={handleScrollToBooking} />
             <PortfolioGrid limit={4} />
-            <ServicesSection />
             <ProcessSection />
+            <ServicesSection />
+            <AboutSection />
+            <BookingSection />
             <FAQSection />
-            <div id="about" className="scroll-mt-24">
-              <PortfolioBooking />
-            </div>
+            <PortfolioBooking />
           </>
         )}
       </main>

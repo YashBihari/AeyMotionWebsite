@@ -195,7 +195,7 @@ export default function Hero({ onBookCall }: HeroProps) {
             onClick={onBookCall}
             className="group/roll inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#27232D] bg-[#17151B] px-5 py-2.5 text-sm font-semibold text-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8C4BFF]"
           >
-            <RollingLabel text="Book a call" /> <ArrowUpRight className="size-4" aria-hidden="true" />
+            <RollingLabel text="Let's talk" /> <ArrowUpRight className="size-4" aria-hidden="true" />
           </button>
           <a
             href="#work"

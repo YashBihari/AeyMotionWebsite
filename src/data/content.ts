@@ -150,8 +150,8 @@ export const FAQ_SECTION = {
     {
       id: "09",
       number: "{ 9 }",
-      question: "How involved will I be?",
-      answer: "You’ll provide the initial product information and review the work at the agreed approval stages. We handle the script, visuals, and animation, and you work directly with the person creating your video."
+      question: "How we work?",
+      answer: "Founder-led production. You work directly with the creative director from script to final animation—no account managers, no junior handoffs. For peak launch schedules, we pull in vetted specialist freelancers so timelines never slip."
     }
   ]
 };

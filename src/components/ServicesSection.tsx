@@ -1,25 +1,27 @@
 import RollingLabel from './RollingLabel';
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import AeymotionBackground from './AeymotionBackground';
-import { PROJECTS } from '../data/projects';
+import ServiceRadarChart, { type ServiceRadarConfig } from './ServiceRadarChart';
 
 interface PackageOfferData {
   id: string;
   title: string;
-  previewProjectId: string;
+  startingPrice: string;
   description: string;
   duration?: string;
   timeline?: string;
   includes: string[];
+  radar: Omit<ServiceRadarConfig, 'id' | 'title'>;
+  radarCaption: string;
 }
 
 const PACKAGES_DATA: PackageOfferData[] = [
   {
     id: 'feature-spotlight',
-    previewProjectId: 'yc-safe',
     title: 'Feature spotlight',
+    startingPrice: '$300',
     description: 'Put features in the spotlight.',
     duration: 'Up to 15 seconds',
     timeline: '3–5 business days',
@@ -33,12 +35,19 @@ const PACKAGES_DATA: PackageOfferData[] = [
       'Music & sound design',
       '2 revision rounds',
       'Final web & social-ready export'
-    ]
+    ],
+    // Middle graph from reference: Awareness 5, Nurturing 1, Converting 2
+    radar: {
+      awareness: 5,
+      nurturing: 1,
+      converting: 2,
+    },
+    radarCaption: 'Built to grab attention fast and turn one new feature into instant curiosity.',
   },
   {
     id: 'product-launch-video',
-    previewProjectId: 'kinetic-ai',
     title: 'Product launch',
+    startingPrice: '$1,200',
     description: 'Introduce your product. Give people a reason to care.',
     duration: 'Up to 45 seconds',
     timeline: '5–7 business days',
@@ -53,12 +62,19 @@ const PACKAGES_DATA: PackageOfferData[] = [
       'Music & sound design',
       '2 revision rounds',
       'Final launch-ready exports'
-    ]
+    ],
+    // Top graph from reference: Awareness 2, Nurturing 3, Converting 3
+    radar: {
+      awareness: 2,
+      nurturing: 3,
+      converting: 3,
+    },
+    radarCaption: 'Balanced across the funnel to spark hype, build clarity, and drive launch-day clicks.',
   },
   {
     id: 'product-explainer',
-    previewProjectId: 'aura-design',
-    title: 'Product explainer',
+    title: 'Product demo / explainer',
+    startingPrice: '$1,800',
     description: 'Make your product easy to understand.',
     duration: '60–90 seconds',
     timeline: '7–10 business days',
@@ -73,7 +89,14 @@ const PACKAGES_DATA: PackageOfferData[] = [
       'Full sound design',
       '2 revision rounds',
       'Final exports for web & social'
-    ]
+    ],
+    // Awareness 1, Nurturing 2 (2nd ring from center), Converting 5
+    radar: {
+      awareness: 1,
+      nurturing: 2,
+      converting: 5,
+    },
+    radarCaption: 'Engineered to deepen trust and turn skeptical visitors into confident buyers.',
   }
 ];
 
@@ -83,7 +106,6 @@ export default function ServicesSection() {
   const reduceMotion = useReducedMotion();
   const disclosureTransition = { duration: reduceMotion ? 0 : .3, ease: 'easeInOut' as const };
   const activeService = PACKAGES_DATA[activeIndex];
-  const preview = PROJECTS.find(project => project.id === activeService.previewProjectId);
 
   return (
     <section 
@@ -106,7 +128,7 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        <div className="grid items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:gap-10">
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-8 lg:gap-10">
           <div aria-label="Video services" className="min-w-0">
             {PACKAGES_DATA.map((pkg, index) => {
               const active = index === activeIndex;
@@ -126,7 +148,11 @@ export default function ServicesSection() {
                       className="group/roll flex w-full cursor-pointer items-end justify-between gap-4 py-5 text-left text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7138BB]"
                     >
                       <span className="min-w-0">
-                        <span aria-hidden="true" className="mb-1.5 block font-mono text-xs text-neutral-500">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="mb-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-xs text-neutral-500">
+                          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                          <span aria-hidden="true" className="text-neutral-300">/</span>
+                          <span className="text-neutral-700">Starting at {pkg.startingPrice}</span>
+                        </span>
                         <span className="aey-heading block text-2xl sm:text-[1.7rem]"><RollingLabel text={pkg.title} /></span>
                       </span>
                       <ArrowUpRight size={18} aria-hidden="true" className={`mb-0.5 shrink-0 transition-colors ${active ? 'text-neutral-800' : 'text-neutral-400'}`} />
@@ -181,20 +207,28 @@ export default function ServicesSection() {
             })}
           </div>
 
-          <div aria-hidden="true" className="relative aspect-[5/4] min-w-0 overflow-hidden rounded-xl border border-neutral-300/70 bg-neutral-950 md:aspect-auto">
-            {preview && (
-              <video
-                key={preview.id}
-                src={preview.previewVideo}
-                autoPlay={!reduceMotion}
-                muted
-                loop
-                playsInline
-                preload="auto"
-                className="absolute inset-0 h-full w-full object-cover"
-                style={{ objectPosition: preview.id === 'kinetic-ai' ? '23% center' : 'center' }}
-              />
-            )}
+          <div className="flex min-w-0 flex-col items-center justify-center">
+            <ServiceRadarChart
+              config={{
+                id: activeService.id,
+                title: activeService.title,
+                ...activeService.radar,
+              }}
+            />
+            <div className="mt-4 flex min-h-[2.75rem] max-w-sm items-start justify-center px-2 text-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={activeService.id}
+                  initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-sm leading-relaxed text-neutral-600"
+                >
+                  {activeService.radarCaption}
+                </motion.p>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 

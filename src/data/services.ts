@@ -33,7 +33,7 @@ export const PACKAGES: PackageOffer[] = [
   {
     id: "product-launch-video",
     name: "Product Launch",
-    startingPrice: "$900",
+    startingPrice: "$1,200",
     description: "Introduce your product. Give people a reason to care.",
     duration: "Up to 45 seconds",
     timeline: "5–7 business days",
@@ -53,8 +53,8 @@ export const PACKAGES: PackageOffer[] = [
   },
   {
     id: "product-explainer",
-    name: "Product Explainer",
-    startingPrice: "$1,200",
+    name: "Product Demo / Explainer",
+    startingPrice: "$1,800",
     description: "Make your product easy to understand.",
     duration: "60–90 seconds",
     timeline: "7–10 business days",
