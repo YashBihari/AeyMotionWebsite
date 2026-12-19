@@ -180,7 +180,7 @@ export default function Hero({ onBookCall }: HeroProps) {
           id="hero-title"
           className="mt-5 max-w-5xl text-balance text-[clamp(1.625rem,4.8vw,3.75rem)] aey-hero-heading text-neutral-900"
         >
-          <span className="block">Creative video partner</span>
+          <span className="block">Launch video partner</span>
           <span className="block">for tech brands ready to</span>
           <span className="block">launch and scale</span>
         </h1>
