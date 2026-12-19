@@ -44,7 +44,7 @@ export default function AboutSection() {
                 I’m a self-taught motion and graphic designer with two years of experience turning complex ideas into clear visuals. Too many sharp products launch and disappear simply because nobody understood them in the first few seconds.
               </p>
               <p>
-                That’s why I started AeyMotion. You spent months building something real, every frame we craft makes sure people get it immediately.
+                That’s why I started AeyMotion. You spent months building something real; every frame we craft makes sure people get it immediately.
               </p>
             </div>
 

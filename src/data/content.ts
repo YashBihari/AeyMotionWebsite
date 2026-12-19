@@ -151,7 +151,7 @@ export const FAQ_SECTION = {
       id: "09",
       number: "{ 9 }",
       question: "How we work?",
-      answer: "Founder-led production. You work directly with the creative director from script to final animation—no account managers, no junior handoffs. For peak launch schedules, we pull in vetted specialist freelancers so timelines never slip."
+      answer: "Founder-led production. You work directly with the creative director from script to final animation, no account managers, no junior handoffs. For peak launch schedules, we pull in vetted specialist freelancers so timelines never slip."
     }
   ]
 };
