@@ -13,14 +13,14 @@ export const BRAND_LINKS = {
   linkedin: "https://www.linkedin.com/company/aeymotion/",
   instagram: "https://www.instagram.com/aey.motion/",
   behance: "https://www.behance.net/aeymotion",
-  x: "https://x.com/YashThesis",
+  x: "https://x.com/AeyMotion_",
   whatsapp: "https://wa.me/919109707517",
   email: "hello@aeymotion.com"
 };
 
 export const DIRECT_CONTACT = {
-  xHandle: "YashThesis",
-  xUrl: "https://x.com/YashThesis",
+  xHandle: "AeyMotion_",
+  xUrl: "https://x.com/AeyMotion_",
   whatsappNumber: "9109707517",
   whatsappUrl: "https://wa.me/919109707517",
   email: "hello@aeymotion.com"
