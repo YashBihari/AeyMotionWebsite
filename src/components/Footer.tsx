@@ -4,7 +4,6 @@ import { BRAND_LINKS } from '../data/config';
 const linkStyle = 'w-fit text-neutral-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4';
 
 const socialLinks = [
-  { label: 'X', href: BRAND_LINKS.x },
   { label: 'LinkedIn', href: BRAND_LINKS.linkedin },
   { label: 'Instagram', href: BRAND_LINKS.instagram },
 ];

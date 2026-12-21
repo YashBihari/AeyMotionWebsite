@@ -19,6 +19,7 @@ export const BRAND_LINKS = {
 };
 
 export const DIRECT_CONTACT = {
+  linkedinUrl: "https://www.linkedin.com/in/yashbihari/",
   xHandle: "AeyMotion_",
   xUrl: "https://x.com/AeyMotion_",
   whatsappNumber: "9109707517",
