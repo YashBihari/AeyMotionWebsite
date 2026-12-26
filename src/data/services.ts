@@ -1,7 +1,6 @@
 export interface PackageOffer {
   id: string;
   name: string;
-  startingPrice: string;
   description: string;
   duration: string;
   timeline: string;
@@ -13,7 +12,6 @@ export const PACKAGES: PackageOffer[] = [
   {
     id: "feature-spotlight",
     name: "Feature Spotlight",
-    startingPrice: "$300",
     description: "Put features in the spotlight.",
     duration: "Up to 15 seconds",
     timeline: "3–5 business days",
@@ -33,7 +31,6 @@ export const PACKAGES: PackageOffer[] = [
   {
     id: "product-launch-video",
     name: "Product Launch",
-    startingPrice: "$1,200",
     description: "Introduce your product. Give people a reason to care.",
     duration: "Up to 45 seconds",
     timeline: "5–7 business days",
@@ -54,7 +51,6 @@ export const PACKAGES: PackageOffer[] = [
   {
     id: "product-explainer",
     name: "Product Demo / Explainer",
-    startingPrice: "$1,800",
     description: "Make your product easy to understand.",
     duration: "60–90 seconds",
     timeline: "7–10 business days",

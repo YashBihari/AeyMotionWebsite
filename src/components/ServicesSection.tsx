@@ -8,7 +8,6 @@ import ServiceRadarChart, { type ServiceRadarConfig } from './ServiceRadarChart'
 interface PackageOfferData {
   id: string;
   title: string;
-  startingPrice: string;
   description: string;
   duration?: string;
   timeline?: string;
@@ -21,7 +20,6 @@ const PACKAGES_DATA: PackageOfferData[] = [
   {
     id: 'feature-spotlight',
     title: 'Feature spotlight',
-    startingPrice: '$300',
     description: 'Put features in the spotlight.',
     duration: 'Up to 15 seconds',
     timeline: '3–5 business days',
@@ -47,7 +45,6 @@ const PACKAGES_DATA: PackageOfferData[] = [
   {
     id: 'product-launch-video',
     title: 'Product launch',
-    startingPrice: '$1,200',
     description: 'Introduce your product. Give people a reason to care.',
     duration: 'Up to 45 seconds',
     timeline: '5–7 business days',
@@ -74,7 +71,6 @@ const PACKAGES_DATA: PackageOfferData[] = [
   {
     id: 'product-explainer',
     title: 'Product demo / explainer',
-    startingPrice: '$1,800',
     description: 'Make your product easy to understand.',
     duration: '60–90 seconds',
     timeline: '7–10 business days',
@@ -148,10 +144,8 @@ export default function ServicesSection() {
                       className="group/roll flex w-full cursor-pointer items-end justify-between gap-4 py-5 text-left text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7138BB]"
                     >
                       <span className="min-w-0">
-                        <span className="mb-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-xs text-neutral-500">
-                          <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                          <span aria-hidden="true" className="text-neutral-300">/</span>
-                          <span className="text-neutral-700">Starting at {pkg.startingPrice}</span>
+                        <span aria-hidden="true" className="mb-1.5 block font-mono text-xs text-neutral-500">
+                          {String(index + 1).padStart(2, '0')}
                         </span>
                         <span className="aey-heading block text-2xl sm:text-[1.7rem]"><RollingLabel text={pkg.title} /></span>
                       </span>
